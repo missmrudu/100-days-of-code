@@ -1,3 +1,4 @@
+import dotenv
 from flask_gravatar import Gravatar
 from functools import wraps
 from flask import abort
@@ -15,8 +16,10 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from forms import CreatePostForm, RegisterForm, LoginForm, CommentForm
 from forms import CreatePostForm 
 
+env = dotenv.dotenv_values()
+
 app = Flask(__name__)
-app.config['SECRET_KEY'] = '8BYkEfBA6O6donzWlSihBXox7C0sKR6b'
+app.config['SECRET_KEY'] = env.get("SECRET_KEY")
 ckeditor = CKEditor(app)
 Bootstrap5(app)
 
